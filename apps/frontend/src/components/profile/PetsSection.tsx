@@ -6,7 +6,7 @@ import { formFailure, validarFormulario, type FormFailure } from '@/lib/form-val
 import { Icon } from '@/components/ui/Icon';
 import { mensagemErro } from '@/lib/api';
 import { StatusMessage, DeleteAction, actionClass, secondaryClass } from './ProfileUi';
-type Pet = { id: number; nome: string; especie: string; idade: number; porte: 'PEQUENO' | 'MEDIO' | 'GRANDE'; raca: string | null };
+import type { Pet, PetEntrada } from '@/types/pet';
 const portes = { PEQUENO: 'Pequeno', MEDIO: 'Médio', GRANDE: 'Grande' };
 function PetForm({ pet, pending, failure, onSave, onCancel }: { pet?: Pet; pending: boolean; failure: FormFailure | null; onSave: (event: FormEvent<HTMLFormElement>) => void; onCancel: () => void }) {
   const porteId = useId();
@@ -42,7 +42,7 @@ export function PetsSection({ onCountChange }: { onCountChange?: (count: number)
     const invalid = validarFormulario(event.currentTarget);
     if (invalid) { setFailure(invalid); return; }
     const form = new FormData(event.currentTarget);
-    const body = { nome: form.get('nome'), especie: form.get('especie'), idade: Number(form.get('idade')), porte: form.get('porte'), raca: String(form.get('raca') || '').trim() || null };
+    const body: PetEntrada = { nome: form.get('nome'), especie: form.get('especie'), idade: Number(form.get('idade')), porte: form.get('porte'), raca: String(form.get('raca') || '').trim() || null };
     setPending(true); setFailure(null); setNotice(''); setError('');
     try {
       const pet = await request<Pet>(editing === 'new' ? '/animais' : `/animais/${editing.id}`, { method: editing === 'new' ? 'POST' : 'PUT', body });

@@ -1,8 +1,9 @@
 import { Icon } from "@/components/ui/Icon";
 import { mainNavItems } from "@/config/navigation";
 import { cn } from "@/lib/cn";
+import { api } from "@/lib/api";
 import { useAuth } from "@/auth/useAuth";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 export function SiteHeader() {
@@ -15,11 +16,7 @@ export function SiteHeader() {
   async function sair() {
     setErroLogout("");
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/auth/logout`, {
-        method: "POST",
-        credentials: "include",
-      });
-      if (!response.ok) throw new Error("Não foi possível encerrar a sessão.");
+      await api("/auth/logout", { method: "POST" });
       atualizarUsuario(null);
       setMenuAberto(false);
       navigate("/", { replace: true });
@@ -40,20 +37,21 @@ export function SiteHeader() {
         </Link>
         {usuario && <nav className="hidden items-center gap-8 md:flex">
           {mainNavItems.map((item) => {
-            const active = item.match(pathname);
             return (
-              <Link
+              <NavLink
                 key={item.label}
                 to={item.to}
-                className={cn(
-                  "font-label-md transition-colors duration-200",
-                  active
-                    ? "border-b-2 border-primary pb-1 font-bold text-primary"
-                    : "font-medium text-on-surface-variant hover:text-primary",
-                )}
+                className={({ isActive }) =>
+                  cn(
+                    "font-label-md transition-colors duration-200",
+                    isActive || item.match(pathname)
+                      ? "border-b-2 border-primary pb-1 font-bold text-primary"
+                      : "font-medium text-on-surface-variant hover:text-primary",
+                  )
+                }
               >
                 {item.label}
-              </Link>
+              </NavLink>
             );
           })}
         </nav>}

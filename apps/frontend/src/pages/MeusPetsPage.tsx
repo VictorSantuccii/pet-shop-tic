@@ -6,7 +6,6 @@ import { AgendaSection } from '@/components/profile/AgendaSection';
 import { dataHoraFormatada } from '@/lib/booking';
 import { useLocation } from 'react-router-dom';
 import { useAuth } from '@/auth/useAuth';
-import { PageShell } from '@/components/layout/PageShell';
 import { Icon } from '@/components/ui/Icon';
 import { PersonalSection } from '@/components/profile/PersonalSection';
 import { AddressesSection } from '@/components/profile/AddressesSection';
@@ -59,7 +58,7 @@ export function MeusPetsPage() {
     document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  return <PageShell><main className="text-on-surface">
+  return <main className="text-on-surface">
     <section className="relative overflow-hidden bg-gradient-to-r from-primary-fixed via-surface-container to-surface-container-high px-margin-mobile py-10 md:px-margin-desktop">
       <div className="mx-auto flex max-w-container-max flex-col items-start justify-between gap-6 md:flex-row md:items-center">
         <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
@@ -90,5 +89,5 @@ export function MeusPetsPage() {
         <aside className="profile-columns-side flex min-w-0 flex-col gap-8">{usuario && <><PersonalSection usuario={usuario} /><AddressesSection usuario={usuario} /></>}</aside>
       </div>
     </div>
-  </main></PageShell>;
+  </main>;
 }
